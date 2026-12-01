@@ -28,6 +28,12 @@ jobs:
           grep -q 'href="/_next/static/' out/index.html
           if grep -q '/DrixelLabs-inc/_next/' out/index.html; then exit 1; fi
           touch out/.nojekyll
+      - name: Capture portfolio screenshots
+        continue-on-error: true
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node scripts/capture-portfolio.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
