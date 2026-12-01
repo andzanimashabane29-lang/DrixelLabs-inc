@@ -19,8 +19,11 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/configure-pages@v5
+        id: pages
       - run: npm install
       - run: npm run build
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
