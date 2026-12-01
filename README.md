@@ -1,1 +1,2 @@
-# DrixelLabs-inc
+# DrixelLabs Inc.
+Next.js App Router, React, TypeScript and Three.js. Run `npm install`, then `npm run dev`. Production: `npm run build && npm start`. Routes: /, /services, /work, /work/drixel, /work/excel-tutoring, /work/drixelone, /about, /contact. Portfolio domains supplied by owner; verify spelling and availability before launch. Contact page exports a local brief only; connect an approved backend before accepting enquiries. Wordmarks are provisional. No client metrics or screenshots asserted. Dependencies and browser rendering have not been tested in this environment.
