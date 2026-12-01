@@ -1,3 +1,5 @@
+import Process from './process';
+import Preview from './preview';
 import Link from 'next/link';
 import Sculpture from './sculpture';
 import {projects} from './projects';
@@ -5,7 +7,7 @@ const capabilities=[['01','Web engineering','Digital experiences built around pe
 export default function Home(){return <>
 <section className="hero"><Sculpture/><div className="heroCopy"><small>● DRIXELLABS INC. / SOUTH AFRICA</small><h1>Engineering<br/>what comes<br/><em>next.</em></h1><p>We build digital products, commerce platforms and software for a world that never stands still.</p><div className="heroActions"><Link className="button" href="/work">Explore our work ↗</Link><Link className="button secondary" href="/contact">Start a project ↗</Link></div></div><div className="coordinate">DL / 001 — INTERACTIVE DIGITAL FORM</div></section>
 <div className="ticker"><span>01 / DESIGN</span><span>02 / ENGINEERING</span><span>03 / DIGITAL COMMERCE</span><span>04 / CONNECTED SYSTEMS</span></div>
-<section><small>01 / SELECTED WORK</small><div className="sectionHead"><h2>Ideas into infrastructure.</h2><Link className="textLink" href="/work">View portfolio ↗</Link></div><div className="cards">{projects.map(p=><Link className="project" key={p.slug} href={'/work/'+p.slug}><div className="art" style={{color:p.color}}>{p.mark}</div><small>{p.type}</small><h3>{p.name} ↗</h3><p>{p.description}</p></Link>)}</div></section>
+<section><small>01 / SELECTED WORK</small><div className="sectionHead"><h2>Ideas into infrastructure.</h2><Link className="textLink" href="/work">View portfolio ↗</Link></div><div className="cards">{projects.map(p=><article className="project" key={p.slug}><Preview project={p}/><small>{p.type}</small><h3><Link href={'/work/'+p.slug}>{p.name} ↗</Link></h3><p>{p.description}</p></article>)}</div></section>
 <section><small>02 / CAPABILITIES</small><div className="sectionHead"><h2>Beyond the interface.</h2><Link className="textLink" href="/services">Explore capabilities ↗</Link></div><div className="serviceGrid">{capabilities.map(([n,title,desc])=><Link href="/services" className="serviceTile" key={n}><span>{n} / ↗</span><h3>{title}</h3><p>{desc}</p></Link>)}</div></section>
-<section className="split"><div><small>03 / OUR APPROACH</small><h2>Built with purpose.<br/>Designed to evolve.</h2></div><div><p>From the first concept to the final interface, we bring design and engineering together to create useful, enduring technology.</p><Link className="textLink" href="/about">Meet DrixelLabs ↗</Link></div></section>
-<section className="cta"><div><small>04 / YOUR NEXT PROJECT</small><h2>Let's build something that matters.</h2></div><Link className="button" href="/contact">Start a conversation ↗</Link></section></>;}
+<Process/><section className="split"><div><small>04 / OUR APPROACH</small><h2>Built with purpose.<br/>Designed to evolve.</h2></div><div><p>From the first concept to the final interface, we bring design and engineering together to create useful, enduring technology.</p><Link className="textLink" href="/about">Meet DrixelLabs ↗</Link></div></section>
+<section className="cta"><div><small>05 / YOUR NEXT PROJECT</small><h2>Let's build something that matters.</h2></div><Link className="button" href="/contact">Start a conversation ↗</Link></section></>;}

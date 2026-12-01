@@ -1,0 +1,5 @@
+'use client';
+import {useState} from 'react';
+import type {projects} from './projects';
+type Project=(typeof projects)[number];
+export default function Preview({project:p}:{project:Project}){const [open,setOpen]=useState(false);const [mobile,setMobile]=useState(false);return <div className="livePreview"><div className="previewBar"><span>● ● ●</span><span>{p.domain}</span><button onClick={()=>setMobile(m=>!m)}>{mobile?'Desktop':'Mobile'} view</button></div>{open?<div className="previewViewport"><iframe title={p.name+' live website'} src={p.url} className={mobile?'mobileFrame':''} referrerPolicy="no-referrer" loading="lazy"/></div>:<div className="previewCover" style={{color:p.color}}><strong>{p.mark}</strong><button className="button" onClick={()=>setOpen(true)}>Load live website ↗</button></div>}<div className="previewFoot"><small>Live external preview · some sites block embedding</small><a className="textLink" href={p.url} target="_blank" rel="noopener noreferrer">Open website ↗</a>{open&&<button onClick={()=>setOpen(false)}>Close preview</button>}</div></div>}
