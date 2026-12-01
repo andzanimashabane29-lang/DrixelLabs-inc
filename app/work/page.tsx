@@ -1,1 +1,2 @@
 import Link from 'next/link';import {projects} from '../projects';export default function Work(){return <section><small>PORTFOLIO / 01–03</small><h1>Selected work.</h1><div className="cards">{projects.map(p=><Link className="project" key={p.slug} href={'/work/'+p.slug}><div className="art" style={{color:p.color}}>{p.mark}</div><small>{p.type}</small><h3>{p.name} ↗</h3><p>{p.description}</p></Link>)}</div></section>
+}

@@ -1,1 +1,2 @@
 import Link from 'next/link';export default function About(){return <section><small>ABOUT / DRIXELLABS INC.</small><h1>Built for<br/>what comes next.</h1><div className="split"><h2>Our vision.</h2><div><p>DrixelLabs is a technology venture focused on digital platforms, software and connected business systems. Our ambition extends beyond websites into the development of technology products.</p><Link className="button" href="/work">Discover our work ↗</Link></div></div></section>
+}
