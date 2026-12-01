@@ -22,8 +22,12 @@ jobs:
         id: pages
       - run: npm install
       - run: npm run build
-        env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Verify root asset paths
+        run: |
+          test -d out/_next/static
+          grep -q 'href="/_next/static/' out/index.html
+          if grep -q '/DrixelLabs-inc/_next/' out/index.html; then exit 1; fi
+          touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
